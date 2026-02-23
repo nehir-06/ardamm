@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür Dilerim ❤️</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 { color: #ff4b5c; }
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff4b5c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Özür Dilerim bebeğim❤️</h1>
+    <p>Seni kırdım biliyorum… Ama seni incitmek en son isteyeceğim şey bu olay ve sorduğum sorudan dolayı kalbini en ufak kırdıysam 
+    kendimi asla affetmem. Bebeğim benim içim çok değerlisin ve gerçekten üzgünüm. Umarım kalbinde en ufak bi şüphe yoktur sen benim bitanemsin tekrar özür dilerim...</p>
+    <button onclick="explodeHearts()">Affettim 💖</button>
+</div>
+
+<script>
+function explodeHearts() {
+    for(let i=0;i<30;i++){
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.setProperty('--x', (Math.random()*400-200)+"px");
+        heart.style.setProperty('--y', (Math.random()*400-200)+"px");
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{heart.remove()},1000);
+    }
+}
+</script>
+
+</body>
+</html>
